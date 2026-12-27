@@ -28,6 +28,11 @@ let bad_files_counter = ref 0                 (* unreadable cmti/cmt files *)
 
 let main_files = Hashtbl.create 256   (* names -> paths *)
 
+(* Locations of the variables bound by the value bindings that are currently
+   being traversed. A use of such a variable from within the binding that
+   defines it is a recursive use. It does not make the variable used. *)
+let enclosing_bindings : Lexing.position list ref = ref []
+
 
                 (********   PROCESSING   ********)
 
@@ -64,9 +69,11 @@ let value_binding super self x =
   let at_eof_saved = !DeadArg.at_eof in
   DeadArg.at_eof := [];
   incr depth;
+  let enclosing_bindings_saved = !enclosing_bindings in
   begin match Utils.Compat.get_var_data x.vb_pat.pat_desc with
   | Ok (_, {loc=pat_loc; _}, _) when not pat_loc.Location.loc_ghost ->
       let pat_loc = pat_loc.Location.loc_start in
+      enclosing_bindings := pat_loc :: enclosing_bindings_saved;
       begin match x.vb_expr.exp_desc with
       | Texp_ident (_, _, {val_loc; _}) when not val_loc.Location.loc_ghost ->
           let val_loc = val_loc.Location.loc_start in
@@ -83,6 +90,7 @@ let value_binding super self x =
   end;
 
   let r = super.Tast_mapper.value_binding self x in
+  enclosing_bindings := enclosing_bindings_saved;
   List.iter (fun f -> f()) !DeadArg.at_eof;
   DeadArg.at_eof := at_eof_saved;
   decr depth;
@@ -186,8 +194,12 @@ let expr super self e =
 
   | Texp_ident (_, _, {Types.val_loc; _}) when not val_loc.Location.loc_ghost ->
       let elt_loc = val_loc.Location.loc_start in
-      State.add_use ~elt_kind:`Value ~elt_loc ~use_loc:exp_loc state
-      |> State.update
+      (* A value cannot be referenced from within its own binding unless it is
+         recursive. Such a use is not an actual use, as the value can be removed
+         along with its recursive calls. *)
+      if not (List.mem elt_loc !enclosing_bindings) then
+        State.add_use ~elt_kind:`Value ~elt_loc ~use_loc:exp_loc state
+        |> State.update
 
   | (Texp_field (_, _, {lbl_loc = loc; _})
      | Texp_construct (_, {cstr_loc = loc; _}, _))

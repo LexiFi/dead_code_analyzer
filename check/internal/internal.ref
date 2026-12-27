@@ -36,6 +36,8 @@
 
 ./examples/docs/exported_values/code_constructs/module/module_lib.mli:6: M.unused
 
+./examples/docs/exported_values/code_constructs/recursion/recursion_lib.ml:3: unused_recursive
+
 ./examples/docs/methods/code_constructs/factory_fun/factory_fun_bin.ml:2: unused_factory
 
 ./examples/docs/methods/code_constructs/immediate_object/immediate_object_bin.ml:2: unused_obj
@@ -754,7 +756,7 @@ Nothing else to report in this section
 --------------------------------------------------------------------------------
 
 
-Total: 623
-Success: 617
+Total: 624
+Success: 618
 Failed: 6
-Ratio: 99.036918138%
+Ratio: 99.0384615385%

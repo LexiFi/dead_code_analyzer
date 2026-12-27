@@ -29,6 +29,8 @@ A **use** is either :
   let () = print_int answer
   ```
   The value `answer` is explicitly referenced in `print_int answer`.
+  A reference to a value from within its own definition (a recursive call)
+  does not count, see [Recursion](./code_constructs/RECURSION.md).
 - A requirement for that value to exist.
   E.g.
   ```OCaml
@@ -220,6 +222,7 @@ Warning 26 [unused-var]: unused variable y.
 - The [code constructs](./code_constructs) directory contains a collection of
   examples dedicated to specific code constructs :
     - [Function](./code_constructs/FUNCTION.md)
+    - [Recursion](./code_constructs/RECURSION.md)
     - [Module](./code_constructs/MODULE.md)
     - [Functor](./code_constructs/FUNCTOR.md)
     - [Module type](./code_constructs/MODTYP.md)

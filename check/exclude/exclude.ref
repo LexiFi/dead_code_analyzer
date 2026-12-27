@@ -42,6 +42,8 @@
 ./examples/docs/exported_values/code_constructs/module/module_lib.mli:5: M.internally_used
 ./examples/docs/exported_values/code_constructs/module/module_lib.mli:6: M.unused
 
+./examples/docs/exported_values/code_constructs/recursion/recursion_lib.ml:3: unused_recursive
+
 ./examples/docs/exported_values/hello_world/hello_world_with_intf.mli:2: hello
 ./examples/docs/exported_values/hello_world/hello_world_with_intf.mli:3: goodbye
 ./examples/docs/exported_values/hello_world/hello_world_with_intf.mli:4: world
@@ -206,7 +208,7 @@ Nothing else to report in this section
 --------------------------------------------------------------------------------
 
 
-Total: 116
-Success: 116
+Total: 117
+Success: 117
 Failed: 0
 Ratio: 100.%
