@@ -290,6 +290,18 @@ all (can be removed from the codebase).
     ```
    By using the `--internal` option, the `dead_code_analyzer` will not report `f`
    as unused anymore.
+4. `f` is exported and only used by its own recursive calls. A recursive call
+   is not a use of `f`: `f` and its recursive calls could be removed together
+   without any compilation error. Assuming `f` is not used externally either,
+   the `dead_code_analyzer` will report it.
+    ```ocaml
+    (* foo.ml *)
+    (* foo.mli does not exist *)
+    let rec f x = f x
+    ```
+   The only exception is a use of `f` by a different value of the same
+   recursive definition (mutual recursion), which is still counted.
+   See [Recursion](./exported_values/code_constructs/RECURSION.md).
 
 ## Missing or invalid reports
 
