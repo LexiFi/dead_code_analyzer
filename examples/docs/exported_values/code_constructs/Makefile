@@ -4,6 +4,7 @@ all: build
 
 build:
 	make -C function build
+	make -C recursion build
 	make -C module build
 	make -C functor build
 	make -C modtyp build
@@ -14,6 +15,7 @@ build:
 clean:
 	rm -f *~ *.cm* *.o *.obj
 	make -C function clean
+	make -C recursion clean
 	make -C module clean
 	make -C functor clean
 	make -C modtyp clean

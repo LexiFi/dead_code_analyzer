@@ -36,6 +36,8 @@
 
 ./examples/docs/exported_values/code_constructs/module/module_lib.mli:6: M.unused
 
+./examples/docs/exported_values/code_constructs/recursion/recursion_lib.ml:3: unused_recursive
+
 ./examples/docs/methods/code_constructs/factory_fun/factory_fun_bin.ml:2: unused_factory
 
 ./examples/docs/methods/code_constructs/immediate_object/immediate_object_bin.ml:2: unused_obj
@@ -176,6 +178,8 @@
 
 ./examples/docs/exported_values/code_constructs/module/module_lib.mli:4: M.externally_used
 ./examples/docs/exported_values/code_constructs/module/module_lib.mli:5: M.internally_used
+
+./examples/docs/exported_values/code_constructs/recursion/recursion_lib.ml:6: factorial
 
 ./examples/docs/exported_values/hello_world/hello_world_lib.mli:2: hello
 ./examples/docs/exported_values/hello_world/hello_world_lib.mli:3: goodbye
@@ -1393,7 +1397,7 @@ Nothing else to report in this section
 --------------------------------------------------------------------------------
 
 
-Total: 1175
-Success: 1169
+Total: 1177
+Success: 1171
 Failed: 6
-Ratio: 99.4893617021%
+Ratio: 99.4902293968%
